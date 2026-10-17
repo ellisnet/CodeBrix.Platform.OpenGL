@@ -45,6 +45,22 @@ public class ScalarAbsTests
         => Assert.Equal(expected, Scalar.Abs(value));
 
     [Fact]
+    public void abs_of_sbyte_min_value_wraps_to_min_value()
+        => Assert.Equal(sbyte.MinValue, Scalar.Abs(sbyte.MinValue));
+
+    [Fact]
+    public void abs_of_short_min_value_wraps_to_min_value()
+        => Assert.Equal(short.MinValue, Scalar.Abs(short.MinValue));
+
+    [Fact]
+    public void abs_of_int_min_value_wraps_to_min_value()
+        => Assert.Equal(int.MinValue, Scalar.Abs(int.MinValue));
+
+    [Fact]
+    public void abs_of_long_min_value_wraps_to_min_value()
+        => Assert.Equal(long.MinValue, Scalar.Abs(long.MinValue));
+
+    [Fact]
     public void is_hardware_accelerated_is_false_because_no_member_has_a_hand_written_simd_path()
         => Assert.False(Scalar.IsHardwareAccelerated);
 }

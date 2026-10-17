@@ -1146,6 +1146,10 @@ WHAT THIS PACKAGE DOES NOT DO
   uses the scalar path and the MathF/Math methods (which the JIT may still
   compile to hardware instructions), and Scalar.IsHardwareAccelerated
   always returns false.
+- Scalar.Abs of a signed integer MinValue (sbyte, short, int, long) returns
+  MinValue unchanged - it wraps, as Vector128.Abs does - and does NOT throw
+  OverflowException the way Math.Abs does. Check for MinValue yourself if
+  that case matters.
 - No source generator and no public-API-diff discipline: the bindings are
   fixed at the ported core-profile surface.
 - Not usable on a headless host for real GL calls: there is no software

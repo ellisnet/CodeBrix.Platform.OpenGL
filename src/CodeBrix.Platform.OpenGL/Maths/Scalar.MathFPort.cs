@@ -33,33 +33,20 @@ public static partial class Scalar
     /// <param name="x">The value to get the absolute of</param>
     /// <typeparam name="T">The type of <paramref name="x"/> </typeparam>
     /// <returns>The absolute of the given value</returns>
+    /// <remarks>
+    /// For the signed integer types (<see cref="sbyte"/>, <see cref="short"/>, <see cref="int"/> and
+    /// <see cref="long"/>) the absolute value of <c>MinValue</c> is not representable; this method returns
+    /// <c>MinValue</c> unchanged, as <see cref="System.Runtime.Intrinsics.Vector128.Abs{T}"/> does, and does not
+    /// throw <see cref="OverflowException"/> the way <see cref="Math.Abs(int)"/> does.
+    /// </remarks>
     [MethodImpl(MaxOpt)]
     public static unsafe T Abs<T>(T x) where T : unmanaged
     {
         if (typeof(T) == typeof(Half))
         {
-#if NET5_0 && INTRINSICS
-            if (Sse2.IsSupported)
-            {
-                return (T)(object)(Half)Sse.And(Vector128.CreateScalarUnsafe((float) (Half) (object) x), Vector128.Create(-0.0f)).ToScalar();
-            } 
-            else if (AdvSimd.IsSupported)
-            {
-                return (T)(object)(Half)AdvSimd.And(Vector128.CreateScalarUnsafe((float) (Half) (object) x), Vector128.Create(-0.0f)).ToScalar();
-            }
-            else
-#elif NETCOREAPP3_1 && INTRINSICS
-                if (Sse.IsSupported)
-                {
-                    return (T)(object)(Half)Sse.And(Vector128.CreateScalarUnsafe((float) (Half) (object) x), Vector128.CreateScalarUnsafe(-0.0f)).ToScalar();
-                }
-                else
-#endif
-            {
-                var v = *(ushort*) &x;
-                v &= 0x7FFF;
-                return *(T*) &v;
-            }
+            var v = *(ushort*) &x;
+            v &= 0x7FFF;
+            return *(T*) &v;
         }
 
         return Float(x);
@@ -69,28 +56,9 @@ public static partial class Scalar
         {
             if (typeof(T) == typeof(float))
             {
-#if NET5_0 && INTRINSICS
-                if (Sse.IsSupported)
-                {
-                    return (T)(object)(float)Sse.And(Vector128.CreateScalarUnsafe((float)(object)x), Vector128.Create((uint)0x7FFF_FFFF).AsSingle()).ToScalar();
-                }
-                else if (AdvSimd.IsSupported)
-                {
-                    return (T) (object) (float)AdvSimd.AbsScalar(Vector64.CreateScalarUnsafe((float) (object) x)).ToScalar();
-                }
-                else
-#elif NETCOREAPP3_1 && INTRINSICS
-                if (Sse.IsSupported)
-                {
-                    return (T)(object)(float)Sse.And(Vector128.CreateScalarUnsafe((float)(object)x), Vector128.CreateScalarUnsafe((uint)0x7FFF_FFFF).AsSingle()).ToScalar();
-                }
-                else
-#endif
-                {
-                    var v = *(uint*) &x;
-                    v &= 0x7FFF_FFFF;
-                    return *(T*) &v;
-                }
+                var v = *(uint*) &x;
+                v &= 0x7FFF_FFFF;
+                return *(T*) &v;
             }
 
             return Double(x);
@@ -101,28 +69,9 @@ public static partial class Scalar
         {
             if (typeof(T) == typeof(double))
             {
-#if NET5_0 && INTRINSICS
-                if (Sse2.IsSupported)
-                {
-                    return (T)(object)(double)Sse2.And(Vector128.CreateScalarUnsafe((double)(object)x), Vector128.Create((ulong)0x7FFF_FFFF_FFFF_FFF).AsDouble()).ToScalar();
-                }
-                else if (AdvSimd.IsSupported)
-                {
-                    return (T) (object) (double)AdvSimd.AbsScalar(Vector64.CreateScalar((double) (object) x)).ToScalar();
-                }
-                else
-#elif NETCOREAPP3_1 && INTRINSICS
-                if (Sse2.IsSupported)
-                {
-                    return (T)(object)(double)Sse2.And(Vector128.CreateScalarUnsafe((double)(object)x), Vector128.CreateScalarUnsafe((ulong)0x7FFF_FFFF_FFFF_FFF).AsDouble()).ToScalar();
-                }
-                else
-#endif
-                {
-                    var v = *(ulong*) &x;
-                    v &= 0x7FFF_FFFF_FFFF_FFFF;
-                    return *(T*) &v;
-                }
+                var v = *(ulong*) &x;
+                v &= 0x7FFF_FFFF_FFFF_FFFF;
+                return *(T*) &v;
             }
 
             return SByte(x);

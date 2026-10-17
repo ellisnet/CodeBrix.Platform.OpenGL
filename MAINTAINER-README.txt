@@ -225,7 +225,10 @@ Exp / Log / Pow accuracy suites are the guard on that decision. If someone
 brings the upstream SSE or AdvSIMD paths back, those suites are what will
 fail -- treat a failure there as "the intrinsics paths came back", not as a
 tolerance to loosen. ScalarAbsTests guards the integer Abs overloads, whose
-scalar fallback used to shift by a byte count instead of a bit count.
+scalar fallback used to shift by a byte count instead of a bit count. It also
+pins Abs(MinValue) == MinValue for those types (the upstream branchless
+behaviour, matching Vector128.Abs): keep it that way rather than making Abs
+throw like Math.Abs.
 
 
 PACKAGING AND PUBLISHING
