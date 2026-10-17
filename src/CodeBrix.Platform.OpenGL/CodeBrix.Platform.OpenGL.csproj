@@ -118,7 +118,7 @@
       public-API-diff discipline.
     -->
     <PackageReference Include="Microsoft.DotNet.PlatformAbstractions" Version="3.1.6" />
-    <PackageReference Include="Microsoft.Extensions.DependencyModel" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.DependencyModel" Version="10.0.13" />
   </ItemGroup>
 
   <ItemGroup>
